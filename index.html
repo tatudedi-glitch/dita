@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mau Balikan? ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top, #5c163c, transparent 40%),
+                linear-gradient(135deg, #10000b, #260018, #080008);
+            color: white;
+        }
+
+        /* Hati background */
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            color: rgba(255, 80, 150, 0.6);
+            font-size: 20px;
+            animation: naik linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes naik {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-110vh) scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 28px;
+
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 0, 100, 0.12);
+
+            animation: muncul 1s ease;
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: scale(.8) translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .emoji {
+            font-size: 65px;
+            animation: detak 1.2s infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes detak {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 18px;
+            color: #ff7eb3;
+            text-shadow: 0 0 20px rgba(255, 50, 130, .5);
+        }
+
+        .message {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #f5dce8;
+            margin-bottom: 25px;
+        }
+
+        .name {
+            color: #ff75ad;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            position: relative;
+            width: 100%;
+            height: 130px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .25s;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-105%);
+            background: linear-gradient(135deg, #ff4f9a, #ff176f);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 0, 110, .35);
+        }
+
+        #yesBtn:hover {
+            transform: translateX(-105%) scale(1.08);
+        }
+
+        #noBtn {
+            position: absolute;
+            left: 55%;
+            top: 0;
+            background: rgba(255,255,255,.12);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,.2);
+        }
+
+        .hint {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #bdaab5;
+        }
+
+        /* Halaman berhasil */
+        #success {
+            display: none;
+        }
+
+        .success-heart {
+            font-size: 80px;
+            animation: detak 1s infinite;
+        }
+
+        .success-title {
+            color: #ff6fa9;
+            font-size: 32px;
+            margin: 15px 0;
+        }
+
+        .success-text {
+            line-height: 1.8;
+            color: #f8dce9;
+            font-size: 15px;
+        }
+
+        .small {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                padding: 28px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .emoji {
+                font-size: 55px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="mainCard">
+
+        <div id="questionPage">
+
+            <div class="emoji">🥺❤️</div>
+
+            <h1>Hai, Kamu manatan aku  Yang paling cantik dan paling baik si DITA</h1>
+
+            <p class="message">
+                Aku tahu mungkin semuanya sudah berubah.
+                Aku juga tahu mungkin aku nggak punya hak
+                buat meminta apa-apa lagi dari kamu.
+                <br><br>
+
+                Tapi ada satu hal yang sampai sekarang
+                masih aku pikirkan...
+                <br><br>
+
+                <span class="name">Aku masih sayang sama kamu.</span>
+            </p>
+
+            <div class="question">
+                Mau kita coba lagi 
+            </div>
+
+            <div class="buttons">
+                <button id="yesBtn">
+                    Mau Balikan 
+                </button>
+
+                <button id="noBtn">
+                    Nggak Mau 😭
+                </button>
+            </div>
+
+            <div class="hint">
+                *Jawab dengan jujur ya...
+            </div>
+
+        </div>
+
+
+        <!-- SUCCESS -->
+
+        <div id="success">
+
+            <div class="success-heart">
+                ❤️
+            </div>
+
+            <div class="success-title">
+                Aku Senang Banget 🥹
+            </div>
+
+            <p class="success-text">
+                Terima kasih sudah memberi kita kesempatan
+                untuk mencoba lagi.
+                <br><br>
+
+                Aku nggak janji semuanya akan sempurna,
+                tapi aku janji akan berusaha lebih baik
+                dari sebelumnya.
+                <br><br>
+
+                Kalau memang kita masih punya kesempatan,
+                <b>aku mau menjaganya kali ini. ❤️</b>
+            </p>
+
+            <div class="small">
+                Semoga kali ini kita nggak saling kehilangan lagi.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+
+        const questionPage = document.getElementById("questionPage");
+        const success = document.getElementById("success");
+
+
+        /* =========================
+           TOMBOL BALIKAN
+        ========================= */
+
+        yesBtn.addEventListener("click", function () {
+
+            questionPage.style.display = "none";
+            success.style.display = "block";
+
+            // ledakan hati
+            for (let i = 0; i < 30; i++) {
+                createHeart();
+            }
+
+        });
+
+
+        /* =========================
+           TOMBOL TIDAK MAU LARI
+        ========================= */
+
+        function moveButton() {
+
+            const card = document.getElementById("mainCard");
+
+            const cardRect = card.getBoundingClientRect();
+
+            const maxX = cardRect.width - noBtn.offsetWidth - 20;
+            const maxY = 110;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+
+        }
+
+
+        // Desktop
+        noBtn.addEventListener("mouseenter", moveButton);
+
+        // HP / Touch
+        noBtn.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // Kalau berhasil diklik juga kabur 😂
+        noBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+
+
+        /* =========================
+           HATI TERBANG
+        ========================= */
+
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            const hearts = ["❤️", "💖", "💕", "💗", "💓"];
+
+            heart.innerHTML =
+                hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+            heart.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+
+        // Hati background terus muncul
+        setInterval(createHeart, 700);
+
+    </script>
+
+</body>
+</html>
